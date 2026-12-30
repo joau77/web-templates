@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  =====================================================================
+  원페이지 홈페이지 템플릿 B · 매장·서비스형 (미용실 · 학원 · 음식점)
+  예시 상호: 재프미용실
+  단일 HTML 파일 / 외부 라이브러리·CDN·웹폰트·이미지 없음
+  =====================================================================
+  고객 정보로 바꿀 곳은 본문에 [고객정보] 표시가 붙은 주석으로 모두 표시했습니다.
+  · 전화번호 자리표시: 010-0000-0000  (화면 글자와 tel: / sms: 링크 숫자를 함께 바꾸세요)
+  · 가격표 금액은 모두 예시입니다.
+  · 사진 자리(그라디언트 박스)는 실제 사진으로 교체하시면 됩니다.
+  · 온라인 예약 문의 폼: action="send_inquiry.php" — 카페24 PHP 메일 발송 스크립트와 같은 필드명
+    (name, phone, email, type, subject, message, _honey)을 사용합니다.
+  =====================================================================
+-->
+<title>재프미용실 | 인천 부평 미용실 · 커트·펌·염색 예약</title>
+<meta name="description" content="인천 부평 재프미용실. 커트·드라이·펌·염색·클리닉을 한 사람씩 여유 있게 봐 드립니다. 가격표와 영업시간을 확인하시고 전화·문자로 예약하세요.">
+<meta name="theme-color" content="#b23c5b">
+<!-- [고객정보] 도메인·대표 이미지(1200×630) 주소 -->
+<link rel="canonical" href="https://www.exampleshop.kr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="재프미용실">
+<meta property="og:title" content="재프미용실 | 인천 부평 미용실 · 커트·펌·염색 예약">
+<meta property="og:description" content="한 사람씩 여유 있게. 커트·드라이·펌·염색·클리닉. 전화·문자로 편하게 예약하세요.">
+<meta property="og:url" content="https://www.exampleshop.kr/">
+<meta property="og:image" content="https://www.exampleshop.kr/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* ===== 기본 설정 ===== */
+:root{
+  --bg:#fdf8f3;
+  --paper:#ffffff;
+  --ink:#2c2320;
+  --ink-2:#4a3c37;
+  --muted:#6f5f58;
+  --line:#ecdcd2;
+  --rose:#b23c5b;
+  --rose-deep:#8f2a45;
+  --rose-soft:#fbe9ee;
+  --peach:#f8ddcf;
+  --navy:#22303f;
+  --radius:22px;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:0 0 86px;
+  font-family:var(--sans);font-size:16px;line-height:1.7;
+  color:var(--ink);background:var(--bg);
+  overflow-wrap:break-word;word-break:keep-all;
+}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block;flex:none}
+:focus-visible{outline:3px solid var(--rose-deep);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--rose);color:#fff;padding:10px 16px;text-decoration:none;border-radius:0 0 10px 0}
+.skip-link:focus{left:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ===== 상단 헤더 ===== */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(253,248,243,.95);
+  border-bottom:1px solid rgba(236,220,210,.8);
+  backdrop-filter:blur(10px);
+}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.brand-mark{
+  display:grid;place-items:center;width:40px;height:40px;flex:none;
+  background:var(--rose);color:#fff;border-radius:13px;
+  font-weight:800;font-size:17px;letter-spacing:-.04em;
+}
+.brand-text strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.04em;line-height:1.25;color:var(--ink)}
+.brand-text small{display:block;font-size:11.5px;color:var(--rose-deep);letter-spacing:.06em;font-weight:600;line-height:1.4}
+.nav ul{display:flex;gap:2px;align-items:center}
+.nav a{
+  display:block;padding:9px 13px;font-size:15px;font-weight:600;color:var(--ink-2);
+  text-decoration:none;white-space:nowrap;border-radius:999px;
+}
+.nav a:hover{color:var(--rose-deep);background:var(--rose-soft)}
+@media (max-width:880px){
+  .header-in{flex-wrap:wrap;gap:0;min-height:0}
+  .brand{padding:11px 0 9px}
+  .nav{width:100%;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav ul{width:max-content;padding:5px 0}
+  .nav a{padding:7px 12px;font-size:14px}
+  .sec{scroll-margin-top:118px}
+}
+
+/* ===== 첫 화면 ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff5ee 0%,#fbe7e6 100%)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:420px;height:420px;right:-140px;top:-160px;background:radial-gradient(circle,rgba(240,178,150,.4),rgba(240,178,150,0) 70%)}
+.hero::after{width:340px;height:340px;left:-150px;bottom:-170px;background:radial-gradient(circle,rgba(178,60,91,.16),rgba(178,60,91,0) 70%)}
+.hero-in{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:48px;align-items:center;padding-top:72px;padding-bottom:78px;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:7px 15px;font-size:13.5px;font-weight:600;color:var(--rose-deep);
+  box-shadow:0 2px 8px rgba(178,60,91,.07);
+}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--rose)}
+.hero h1{
+  font-size:clamp(31px,4.6vw,52px);font-weight:800;letter-spacing:-.045em;line-height:1.28;
+  color:var(--ink);margin:20px 0 18px;
+}
+.hero h1 .hl{
+  background:linear-gradient(transparent 58%,rgba(240,178,150,.55) 58%);
+  border-radius:4px;padding:0 3px;
+}
+.hero .lead{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:33em;margin-bottom:30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:54px;padding:0 26px;border-radius:999px;
+  font-family:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;
+  text-decoration:none;border:1px solid transparent;cursor:pointer;
+  transition:background .18s,transform .18s,box-shadow .18s;
+}
+.btn svg{width:19px;height:19px}
+.btn-rose{background:var(--rose);color:#fff;box-shadow:0 8px 20px rgba(178,60,91,.28)}
+.btn-rose:hover{background:var(--rose-deep)}
+.btn-line{background:#fff;color:var(--rose-deep);border-color:#e2bfc9}
+.btn-line:hover{background:var(--rose-soft)}
+.hero-card{
+  background:#fff;border-radius:28px;padding:30px 28px;
+  border:1px solid var(--line);box-shadow:0 18px 44px rgba(143,42,69,.12);
+}
+.hero-card .hc-head{display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.hero-card .hc-head svg{width:21px;height:21px;color:var(--rose)}
+.hero-card .hc-head h2{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.hero-card .hours{width:100%;border-collapse:collapse;font-size:15px}
+.hero-card .hours th,.hero-card .hours td{padding:10px 0;border-bottom:1px dashed var(--line);text-align:left;font-weight:500}
+.hero-card .hours th{color:var(--muted);font-weight:600}
+.hero-card .hours td{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-card .hours tr:last-child th,.hero-card .hours tr:last-child td{border-bottom:0}
+.hero-card .hours .off{color:var(--rose-deep)}
+.hero-card .hc-btn{display:flex;width:100%;margin-top:18px}
+.hero-card .hc-note{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
+
+/* ===== 섹션 공통 ===== */
+.sec{padding:86px 0;scroll-margin-top:72px}
+.sec-paper{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:44em;margin-bottom:40px}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--rose);
+  margin-bottom:12px;
+}
+.sec-tag::before{content:"";width:20px;height:2px;border-radius:2px;background:var(--rose)}
+.sec-head h2{
+  font-size:clamp(25px,3.2vw,35px);font-weight:800;letter-spacing:-.04em;line-height:1.32;
+  color:var(--ink);margin-bottom:10px;
+}
+.sec-head p{color:var(--muted);font-size:16px}
+
+/* ===== 01 매장 소개 ===== */
+.about-lead{
+  font-size:clamp(18px,2.1vw,22px);font-weight:700;line-height:1.65;letter-spacing:-.025em;
+  color:var(--ink);max-width:32em;margin-bottom:36px;
+}
+.about-lead em{font-style:normal;color:var(--rose-deep)}
+.feature-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;box-shadow:0 4px 14px rgba(143,42,69,.05);
+}
+.feature .fi{
+  width:46px;height:46px;border-radius:14px;background:var(--rose-soft);color:var(--rose-deep);
+  display:grid;place-items:center;margin-bottom:16px;
+}
+.feature .fi svg{width:23px;height:23px}
+.feature h3{font-size:18px;font-weight:800;letter-spacing:-.03em;margin-bottom:7px}
+.feature p{font-size:14.5px;color:var(--muted);line-height:1.75}
+
+/* ===== 02 시술 메뉴·가격표 ===== */
+.price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.price-row{
+  display:flex;align-items:baseline;gap:10px;
+  padding:18px 2px;border-bottom:1px dashed #dcc6ba;
+}
+.price-name{flex:none}
+.price-name strong{display:block;font-size:17.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.price-name small{display:block;font-size:13.5px;color:var(--muted);font-weight:500;margin-top:2px}
+.price-dots{flex:1 1 auto;min-width:14px;border-bottom:2px dotted #d3b8ab;transform:translateY(-5px)}
+.price-val{flex:none;font-size:18px;font-weight:800;color:var(--rose-deep);white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-note{
+  margin-top:24px;background:var(--rose-soft);border-radius:16px;padding:16px 20px;
+  font-size:14.5px;color:var(--ink-2);line-height:1.7;display:flex;gap:10px;align-items:flex-start;
+}
+.price-note svg{width:20px;height:20px;color:var(--rose);margin-top:2px}
+
+/* ===== 03 사진 ===== */
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.photo-ph{
+  position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:#fff;text-align:center;padding:16px;
+  border:1px solid rgba(255,255,255,.5);
+}
+.photo-ph::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.22),transparent 55%);pointer-events:none;
+}
+.photo-ph svg{width:26px;height:26px;opacity:.9}
+.photo-ph span{font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1.5;text-shadow:0 1px 4px rgba(0,0,0,.25)}
+.photo-ph:nth-child(1){background:linear-gradient(150deg,#e8a58c,#b23c5b)}
+.photo-ph:nth-child(2){background:linear-gradient(150deg,#a9b8d8,#4e6188)}
+.photo-ph:nth-child(3){background:linear-gradient(150deg,#e9c48d,#b8743f)}
+.photo-ph:nth-child(4){background:linear-gradient(150deg,#c9a7d6,#6e4c8f)}
+.photo-ph:nth-child(5){background:linear-gradient(150deg,#93c2b3,#3d7a6a)}
+.photo-ph:nth-child(6){background:linear-gradient(150deg,#e7a0b0,#8f2a45)}
+.photo-more{margin-top:14px;font-size:13px;color:var(--muted)}
+
+/* ===== 04 예약 안내 ===== */
+.booking-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+.b-steps{display:grid;gap:14px;counter-reset:bstep}
+.b-steps li{
+  display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;
+}
+.b-steps li::before{
+  counter-increment:bstep;content:counter(bstep);
+  display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  background:var(--rose);color:#fff;font-weight:800;font-size:18px;
+}
+.b-steps h3{font-size:17.5px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
+.b-steps p{font-size:14.5px;color:var(--muted);line-height:1.7}
+.booking-box{
+  background:var(--navy);color:#fff;border-radius:26px;padding:30px 28px;
+}
+.booking-box h3{font-size:21px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+.booking-box p{color:#c3ccd8;font-size:14.5px;line-height:1.75;margin-bottom:18px}
+.booking-box ul{display:grid;gap:9px;margin-bottom:22px}
+.booking-box li{position:relative;padding-left:18px;font-size:14.5px;color:#e2e8ef;line-height:1.65}
+.booking-box li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#f0b296}
+.booking-box .btn{width:100%}
+.booking-tel{
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;
+  color:#fff;font-size:14px;text-decoration:none;opacity:.9;
+}
+.booking-tel strong{font-size:17px;font-variant-numeric:tabular-nums}
+
+/* ===== 05 오시는 길 ===== */
+.loc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:stretch}
+.map-ph{
+  position:relative;min-height:300px;border-radius:24px;overflow:hidden;
+  background:#f2e4da;border:1px solid var(--line);
+  display:grid;place-items:center;text-align:center;padding:24px;
+}
+.map-ph::before{
+  content:"";position:absolute;inset:-25%;
+  background:
+    linear-gradient(-8deg,transparent 43%,#fff 43%,#fff 50%,transparent 50%),
+    linear-gradient(78deg,transparent 55%,#fff 55%,#fff 60%,transparent 60%),
+    linear-gradient(0deg,transparent 68%,rgba(255,255,255,.8) 68%,rgba(255,255,255,.8) 72%,transparent 72%);
+}
+.map-pin{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px}
+.map-pin .pin{
+  width:50px;height:50px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  background:var(--rose);display:grid;place-items:center;box-shadow:0 8px 18px rgba(143,42,69,.3);
+}
+.map-pin .pin i{width:15px;height:15px;border-radius:50%;background:#fff;transform:rotate(45deg)}
+.map-pin span{
+  background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:999px;
+  padding:8px 15px;font-size:13px;font-weight:600;color:var(--ink-2);
+}
+.loc-info{display:grid;gap:0;align-content:start}
+.loc-info div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:15px 2px;border-bottom:1px solid var(--line);font-size:15.5px}
+.loc-info dt{color:var(--rose-deep);font-weight:800;font-size:14px;padding-top:2px}
+.loc-info dd{color:var(--ink-2);line-height:1.7}
+.loc-info dd a{color:var(--navy);font-weight:800;text-decoration:none;border-bottom:2px solid #e2bfc9}
+
+/* ===== 06 자주 묻는 질문 ===== */
+.faq{max-width:860px;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.faq summary{
+  list-style:none;cursor:pointer;position:relative;
+  padding:19px 52px 19px 22px;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.55;color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"";position:absolute;right:22px;top:50%;width:9px;height:9px;
+  border-right:2.5px solid var(--rose);border-bottom:2.5px solid var(--rose);
+  transform:translateY(-70%) rotate(45deg);transition:transform .2s;
+}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details[open] summary{color:var(--rose-deep)}
+.faq .answer{padding:0 22px 20px;font-size:15px;color:var(--muted);line-height:1.85}
+
+/* ===== 예약 문의 폼 ===== */
+.booking-form{
+  margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:26px;
+  padding:32px 30px;box-shadow:0 12px 30px rgba(143,42,69,.07);
+}
+.booking-form h3{font-size:21px;font-weight:800;letter-spacing:-.03em;margin-bottom:5px}
+.booking-form .form-sub{font-size:14px;color:var(--muted);margin-bottom:22px}
+.fields-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:14px;font-weight:700;color:var(--ink-2);margin-bottom:7px}
+.field .req{color:#a2352f;margin-left:2px}
+.field .opt{font-weight:500;color:var(--muted);font-size:12.5px}
+.field input[type="text"],.field input[type="tel"],.field input[type="email"],.field select,.field textarea{
+  width:100%;min-height:50px;padding:11px 14px;font-family:inherit;font-size:16px;color:var(--ink);
+  background:#fffdfb;border:1px solid #d8c4ba;border-radius:14px;
+}
+.field textarea{min-height:120px;resize:vertical;line-height:1.65}
+.field input::placeholder,.field textarea::placeholder{color:#9a8a83}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--rose-deep);outline-offset:0;border-color:var(--rose-deep)}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--ink-2);line-height:1.6;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--rose)}
+.check small{display:block;color:var(--muted);font-size:12.5px;line-height:1.6}
+.booking-form .btn{width:100%;margin-top:6px}
+.form-status{margin-top:12px;font-size:14.5px;line-height:1.6;min-height:1.4em}
+.form-status.ok{color:#1c6b3d;font-weight:800}
+.form-status.err{color:#a2352f;font-weight:800}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ===== 하단 정보 ===== */
+.site-footer{background:#2c2320;color:#b9aca5;padding:44px 0 34px;font-size:13.5px;line-height:1.8}
+.footer-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:20px}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-brand .brand-mark{background:var(--rose);color:#fff}
+.footer-brand strong{font-size:19px;font-weight:800;color:#fff;letter-spacing:-.03em}
+.to-top{color:#fff;text-decoration:none;font-size:14px;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px}
+.footer-info{display:flex;flex-wrap:wrap;gap:4px 20px}
+.site-footer .copy{margin-top:14px;color:#8b7f78;font-size:12.5px}
+
+/* ===== 하단 고정 연락 버튼 ===== */
+.quickbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(253,248,243,0),rgba(253,248,243,.96) 32%);
+  pointer-events:none;
+}
+.quickbar-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px;margin:0 auto;pointer-events:auto}
+.qb{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:54px;border-radius:999px;font-size:16px;font-weight:800;letter-spacing:-.02em;
+  text-decoration:none;box-shadow:0 6px 18px rgba(44,35,32,.18);
+}
+.qb svg{width:19px;height:19px}
+.qb-tel{background:var(--rose);color:#fff}
+.qb-tel:hover{background:var(--rose-deep)}
+.qb-sms{background:var(--navy);color:#fff}
+.qb-sms:hover{background:#31445a}
+
+/* ===== 화면 크기별 ===== */
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:52px;padding-bottom:58px}
+  .hero-card{max-width:480px}
+  .feature-3{grid-template-columns:minmax(0,1fr)}
+  .booking-wrap,.loc-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .sec{padding:62px 0}
+  .sec-head{margin-bottom:28px}
+  .price-grid{grid-template-columns:minmax(0,1fr)}
+  .price-row{padding:15px 2px}
+  .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .photo-ph{border-radius:16px;aspect-ratio:1/1}
+  .photo-ph span{font-size:11.5px}
+  .b-steps li{grid-template-columns:40px minmax(0,1fr);gap:13px;padding:17px 16px}
+  .b-steps li::before{width:40px;height:40px;font-size:16px}
+  .booking-box{padding:24px 20px}
+  .booking-form{padding:24px 18px;border-radius:22px}
+  .fields-2{grid-template-columns:minmax(0,1fr)}
+  .hero h1{font-size:clamp(29px,8.6vw,40px)}
+  .hero-actions .btn{flex:1 1 100%}
+  .hero-card{padding:24px 20px;border-radius:24px}
+  .faq summary{font-size:15.5px;padding:16px 46px 16px 18px}
+  .faq .answer{padding:0 18px 18px}
+  .faq summary::after{right:20px}
+  .loc-info div{grid-template-columns:76px minmax(0,1fr);gap:10px;font-size:15px}
+  .map-ph{min-height:230px;border-radius:20px}
+  .qb{font-size:15.5px;min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- ===== 상단 헤더 ===== -->
+<header class="site-header">
+  <div class="wrap header-in">
+    <!-- [고객정보] 상호·글자 로고 -->
+    <a class="brand" href="#top" aria-label="재프미용실 처음으로">
+      <span class="brand-mark" aria-hidden="true">재프</span>
+      <span class="brand-text">
+        <strong>재프미용실</strong>
+        <small>1인 미용실 · 예약제</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 목차">
+      <ul>
+        <li><a href="#about">매장 소개</a></li>
+        <li><a href="#menu">시술·가격</a></li>
+        <li><a href="#photos">사진</a></li>
+        <li><a href="#booking">예약 안내</a></li>
+        <li><a href="#location">오시는 길</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===== 첫 화면 ===== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-in">
+    <div>
+      <!-- [고객정보] 지역·업종 한 줄 -->
+      <p class="chip"><span class="dot" aria-hidden="true"></span>인천 부평 · 1인 미용실</p>
+      <h1 id="hero-title">머리 손질, 부담 없이<br><span class="hl">편하게</span> 들르세요.</h1>
+      <p class="lead">한 번에 한 분씩 여유 있게 봐 드립니다. 커트·드라이·펌·염색 모두 미리 가격을 안내해 드리고, 집에서 손질하는 법도 알려 드려요.</p>
+      <div class="hero-actions">
+        <!-- [고객정보] 전화번호 (tel: 링크 숫자도 함께) -->
+        <a class="btn btn-rose" href="tel:01000000000">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          전화 예약 010-0000-0000
+        </a>
+        <a class="btn btn-line" href="#menu">시술·가격 보기</a>
+      </div>
+    </div>
+
+    <!-- [고객정보] 영업시간 -->
+    <aside class="hero-card" aria-label="영업시간 안내">
+      <div class="hc-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <h2>영업시간</h2>
+      </div>
+      <table class="hours">
+        <caption class="sr-only">요일별 영업시간</caption>
+        <tbody>
+          <tr><th scope="row">월요일</th><td class="off">정기 휴무</td></tr>
+          <tr><th scope="row">화 – 금</th><td>10:00 – 20:00</td></tr>
+          <tr><th scope="row">토요일</th><td>10:00 – 18:00</td></tr>
+          <tr><th scope="row">일요일</th><td>10:00 – 16:00</td></tr>
+        </tbody>
+      </table>
+      <a class="btn btn-rose hc-btn" href="tel:01000000000">전화로 예약하기</a>
+      <p class="hc-note">마감 30분 전까지 접수 · 문자 예약 가능</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== 01 매장 소개 ===== -->
+<section class="sec" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <p class="about-lead">재프미용실은 <em>한 사람이 끝까지</em> 머리를 봐 드리는 작은 미용실입니다. 급하게 돌아가는 것보다, 원하시는 모양이 나올 때까지 이야기를 나누고 시작합니다.</p>
+    <div class="sec-head">
+      <span class="sec-tag">01 · 매장 소개</span>
+      <h2 id="about-title">이런 점을 지키고 있습니다</h2>
+    </div>
+    <!-- [고객정보] 매장 장점 3가지 -->
+    <div class="feature-3">
+      <article class="feature">
+        <div class="fi" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5L20 20M8.5 15.5L20 4"/></svg>
+        </div>
+        <h3>한 번에 한 분만</h3>
+        <p>예약제로 운영합니다. 기다리게 하지 않고, 충분한 시간을 드리고 손질합니다.</p>
+      </article>
+      <article class="feature">
+        <div class="fi" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 8l4 5 4-5M12 13v4M8.5 14h7M8.5 16.5h7"/></svg>
+        </div>
+        <h3>정직한 가격</h3>
+        <p>시술 전에 비용을 미리 말씀드립니다. 하다가 갑자기 금액이 붙지 않습니다.</p>
+      </article>
+      <article class="feature">
+        <div class="fi" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.8 6.6 19.7l1.2-6.1L3.3 9.4l6.1-.8z"/></svg>
+        </div>
+        <h3>오래 가는 머리</h3>
+        <p>집에서 혼자 손질하실 수 있게 드라이 방향과 제품 사용법까지 알려 드립니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 시술 메뉴 · 가격표 ===== -->
+<section class="sec sec-paper" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">02 · 시술 메뉴 · 가격</span>
+      <h2 id="menu-title">시술 메뉴와 가격표</h2>
+      <p>머리 길이와 상태에 따라 금액이 조금 달라질 수 있습니다. 방문 전에 전화로 먼저 확인하셔도 됩니다.</p>
+    </div>
+    <!-- [고객정보] 시술 메뉴 4~6개와 가격 — 아래 금액은 예시입니다 -->
+    <div class="price-grid">
+      <div class="price-row">
+        <span class="price-name"><strong>커트 (남성)</strong><small>샴푸 · 드라이 포함</small></span>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-val">15,000원</span>
+      </div>
+      <div class="price-row">
+        <span class="price-name"><strong>커트 (여성)</strong><small>상담 후 모양 잡기</small></span>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-val">20,000원</span>
+      </div>
+      <div class="price-row">
+        <span class="price-name"><strong>커트 + 드라이</strong><small>기본 드라이 스타일</small></span>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-val">25,000원</span>
+      </div>
+      <div class="price-row">
+        <span class="price-name"><strong>염색 (기본)</strong><small>새치 · 전체 염색</small></span>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-val">50,000원부터</span>
+      </div>
+      <div class="price-row">
+        <span class="price-name"><strong>펌 (일반)</strong><small>기본 펌 · 약 2시간 30분</small></span>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-val">60,000원부터</span>
+      </div>
+      <div class="price-row">
+        <span class="price-name"><strong>클리닉</strong><small>손상 모발 영양 케어</small></span>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-val">30,000원부터</span>
+      </div>
+    </div>
+    <p class="price-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <span>기장이 많이 길거나 머리 양이 많은 경우에는 시작 전에 추가 금액을 먼저 말씀드립니다. 앞머리 정리만 오시는 분은 5,000원입니다.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ===== 03 사진 ===== -->
+<section class="sec" id="photos" aria-labelledby="photos-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">03 · 사진</span>
+      <h2 id="photos-title">매장과 시술 모습</h2>
+      <p>실제 사진으로 바꾸면 손님이 더 안심하고 오십니다.</p>
+    </div>
+    <!-- [고객정보] 사진 자리 6칸 — 아래 div 를 <img src="사진파일.jpg" alt="설명" loading="lazy"> 로 교체하세요 -->
+    <div class="photo-grid">
+      <div class="photo-ph" role="img" aria-label="사진 자리: 시술 후 스타일">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span>사진 자리<br>시술 후 스타일</span>
+      </div>
+      <div class="photo-ph" role="img" aria-label="사진 자리: 매장 안">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span>사진 자리<br>매장 안</span>
+      </div>
+      <div class="photo-ph" role="img" aria-label="사진 자리: 드라이 중">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span>사진 자리<br>드라이 중</span>
+      </div>
+      <div class="photo-ph" role="img" aria-label="사진 자리: 염색 전 후">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span>사진 자리<br>염색 전 · 후</span>
+      </div>
+      <div class="photo-ph" role="img" aria-label="사진 자리: 앞머리 정리">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span>사진 자리<br>앞머리 정리</span>
+      </div>
+      <div class="photo-ph" role="img" aria-label="사진 자리: 완성된 머리">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span>사진 자리<br>완성된 머리</span>
+      </div>
+    </div>
+    <p class="photo-more">※ 손님 사진은 동의를 받은 것만 올립니다.</p>
+  </div>
+</section>
+
+<!-- ===== 04 예약 안내 ===== -->
+<section class="sec sec-paper" id="booking" aria-labelledby="booking-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">04 · 예약 안내</span>
+      <h2 id="booking-title">예약은 전화·문자로</h2>
+      <p>복잡한 절차 없이, 원하는 시간을 말씀해 주시면 됩니다.</p>
+    </div>
+    <div class="booking-wrap">
+      <ol class="b-steps">
+        <li>
+          <div>
+            <h3>전화·문자로 연락</h3>
+            <p>원하는 시술과 오실 시간을 알려 주세요. 사진을 보내 주시면 상담이 더 빨라요.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>시간 · 가격 확인</h3>
+            <p>가능한 시간과 예상 금액, 걸리는 시간을 안내드립니다.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>방문해서 시술</h3>
+            <p>약속한 시간에 맞춰 오시면 기다리지 않고 바로 시작합니다.</p>
+          </div>
+        </li>
+      </ol>
+      <aside class="booking-box" aria-label="예약 전 안내">
+        <h3>예약 전에 알아 두세요</h3>
+        <p>자리를 미리 비워 두는 예약이라, 아래 내용을 꼭 지켜 주시면 감사하겠습니다.</p>
+        <ul>
+          <li>펌·염색은 2~3시간 정도 걸립니다. 시간을 여유 있게 잡아 주세요.</li>
+          <li>당일 예약은 전화로 여쭤보셔야 확인이 빠릅니다.</li>
+          <li>오시기 어려우면 최소 2시간 전에는 연락 부탁드립니다.</li>
+          <li>현금·카드·계좌이체 모두 됩니다.</li>
+        </ul>
+        <a class="btn btn-rose" href="tel:01000000000">010-0000-0000 전화 예약</a>
+        <!-- [고객정보] 문자번호 -->
+        <a class="booking-tel" href="sms:01000000000">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+          문자로 예약 문의하기
+        </a>
+      </aside>
+    </div>
+
+    <!-- [고객정보] 예약 문의 폼 action — 카페24에 올린 send_inquiry.php 경로 -->
+    <form class="booking-form" id="inquiry-form" action="send_inquiry.php" method="post" aria-labelledby="bform-title">
+      <h3 id="bform-title">온라인 예약 문의</h3>
+      <p class="form-sub">전화가 어려우시면 아래에 남겨 주세요. 확인 후 문자로 답장드립니다.</p>
+      <div class="fields-2">
+        <div class="field">
+          <label for="b-name">성함 <span class="req" aria-hidden="true">*</span></label>
+          <input id="b-name" name="name" type="text" required autocomplete="name" placeholder="홍길동">
+        </div>
+        <div class="field">
+          <label for="b-phone">연락처 <span class="req" aria-hidden="true">*</span></label>
+          <input id="b-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="010-0000-0000">
+        </div>
+        <div class="field">
+          <label for="b-type">원하시는 시술</label>
+          <select id="b-type" name="type">
+            <option value="커트">커트</option>
+            <option value="커트+드라이">커트 + 드라이</option>
+            <option value="염색">염색</option>
+            <option value="펌">펌</option>
+            <option value="클리닉">클리닉</option>
+            <option value="그 외(상담 후 결정)">그 외(상담 후 결정)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="b-when">원하는 날짜·시간 <span class="opt">(선택)</span></label>
+          <input id="b-when" name="subject" type="text" placeholder="예) 12월 30일 오후 2시 이후">
+        </div>
+      </div>
+      <div class="field">
+        <label for="b-message">하고 싶은 스타일이나 요청 <span class="opt">(선택)</span></label>
+        <textarea id="b-message" name="message" placeholder="예) 어깨 길이 기장, 앞머리 없애고 싶어요"></textarea>
+      </div>
+      <div class="field">
+        <label class="check">
+          <input type="checkbox" name="agree" required>
+          <span>개인정보 수집·이용에 동의합니다. <span class="req" aria-hidden="true">*</span>
+            <small>수집 항목: 성함, 연락처 / 목적: 예약 응대 / 보관: 예약 후 6개월</small>
+          </span>
+        </label>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="b-honey">이 칸은 비워 두세요</label>
+        <input id="b-honey" name="_honey" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="btn btn-rose" type="submit">예약 문의 보내기</button>
+      <p class="form-status" id="b-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== 05 오시는 길 ===== -->
+<section class="sec" id="location" aria-labelledby="location-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">05 · 오시는 길</span>
+      <h2 id="location-title">찾아오시는 길</h2>
+    </div>
+    <div class="loc-grid">
+      <!-- [고객정보] 약도 자리 — 네이버 지도/카카오맵 캡처 이미지나 지도 삽입 코드로 바꾸세요 -->
+      <div class="map-ph" role="img" aria-label="재프미용실 약도 자리">
+        <div class="map-pin">
+          <span class="pin" aria-hidden="true"><i></i></span>
+          <span>약도 자리 · 갈산로 00, 1층</span>
+        </div>
+      </div>
+      <!-- [고객정보] 주소·연락처·주차·교통 -->
+      <dl class="loc-info">
+        <div>
+          <dt>주소</dt>
+          <dd>인천광역시 부평구 갈산로 00, 1층 (갈산동)</dd>
+        </div>
+        <div>
+          <dt>전화</dt>
+          <dd><a href="tel:01000000000">010-0000-0000</a></dd>
+        </div>
+        <div>
+          <dt>영업시간</dt>
+          <dd>화 – 금 10:00 – 20:00<br>토 10:00 – 18:00 / 일 10:00 – 16:00<br>월요일 휴무</dd>
+        </div>
+        <div>
+          <dt>주차</dt>
+          <dd>건물 옆 골목 주차 2대 가능 (만차 시 인근 공영주차장 이용)</dd>
+        </div>
+        <div>
+          <dt>대중교통</dt>
+          <dd>부평구청역 하차, 도보 4분</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 자주 묻는 질문 ===== -->
+<section class="sec sec-paper" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">06 · 자주 묻는 질문</span>
+      <h2 id="faq-title">손님들이 자주 물어보세요</h2>
+    </div>
+    <!-- [고객정보] 자주 묻는 질문과 답변 -->
+    <div class="faq">
+      <details>
+        <summary>예약 없이 가도 되나요?</summary>
+        <p class="answer">예약하신 손님을 먼저 봐 드리고 있어서, 예약 없이 오시면 오래 기다리실 수 있습니다. 출발 전에 전화나 문자로 자리가 있는지 먼저 확인해 주세요.</p>
+      </details>
+      <details>
+        <summary>시술은 얼마나 걸리나요?</summary>
+        <p class="answer">커트는 40분~1시간, 염색은 1시간 30분~2시간, 펌은 2시간 30분 정도 걸립니다. 머리 길이와 상태에 따라 조금 달라질 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>주차할 곳이 있나요?</summary>
+        <p class="answer">건물 옆 골목에 2대까지 주차하실 수 있습니다. 자리가 없을 때는 가까운 공영주차장을 안내해 드립니다.</p>
+      </details>
+      <details>
+        <summary>카드 결제도 되나요?</summary>
+        <p class="answer">네, 카드·현금·계좌이체 모두 가능합니다. 영수증도 발급해 드립니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== 하단 정보 ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">재프</span>
+        <strong>재프미용실</strong>
+      </div>
+      <a class="to-top" href="#top">맨 위로 ↑</a>
+    </div>
+    <!-- [고객정보] 사업자 정보 -->
+    <div class="footer-info">
+      <span>대표 홍○○</span>
+      <span>사업자등록번호 000-00-00000</span>
+      <span>인천광역시 부평구 갈산로 00, 1층</span>
+      <span>전화 010-0000-0000</span>
+    </div>
+    <p class="copy">© 2026 재프미용실. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ===== 하단 고정 연락 버튼 ===== -->
+<!-- [고객정보] 전화번호·문자번호. 카카오톡 채널이 있으면 sms 버튼을 https://pf.kakao.com/_채널ID 링크로 바꿔도 됩니다 -->
+<nav class="quickbar" aria-label="빠른 연락">
+  <div class="quickbar-in">
+    <a class="qb qb-tel" href="tel:01000000000">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      전화 예약
+    </a>
+    <a class="qb qb-sms" href="sms:01000000000">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+      문자·카톡 예약
+    </a>
+  </div>
+</nav>
+
+<script>
+/* 문의폼: send_inquiry.php(JSON 응답)로 전송. 자바스크립트가 꺼져 있으면 일반 POST로도 접수됩니다. */
+(function(){
+  var form = document.getElementById('inquiry-form');
+  var status = document.getElementById('b-status');
+  if(!form || !window.fetch || !window.FormData){ return; }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    var data = {};
+    new FormData(form).forEach(function(v,k){ data[k] = v; });
+    if(!data.email){ data.email = 'no-email@example.com'; } /* 이메일 없이 접수된 건은 연락처로 회신 */
+    data.subject = '예약문의 - ' + (data.type || '일반') + (data.subject ? ' / ' + data.subject : '');
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    status.className = 'form-status';
+    status.textContent = '보내는 중입니다…';
+    fetch(form.action, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(data)
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if(res && res.success){
+        form.reset();
+        status.className = 'form-status ok';
+        status.textContent = '예약 문의가 접수되었습니다. 확인 후 문자로 답장드리겠습니다.';
+      } else {
+        status.className = 'form-status err';
+        status.textContent = (res && res.message) ? res.message : '접수하지 못했습니다. 전화로 연락 주세요.';
+      }
+    }).catch(function(){
+      status.className = 'form-status err';
+      status.textContent = '접수하지 못했습니다. 전화 010-0000-0000으로 연락 주세요.';
+    }).then(function(){ btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
